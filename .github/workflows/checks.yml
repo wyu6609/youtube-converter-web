@@ -1,0 +1,44 @@
+name: Check Cutwave
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  converter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js && node --test tests/links.test.js
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: ffmpeg -version && ffprobe -version
+      - run: python -m unittest discover -s tests -v
+
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install chromium --only-shell
+      - name: Wait for published UI
+        run: |
+          for i in {1..24}; do
+            if curl -fsSL "https://wyu6609.github.io/youtube-converter-web/?v=$GITHUB_SHA" | grep -q '<title>Cutwave'; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - run: node tests/browser.cjs
