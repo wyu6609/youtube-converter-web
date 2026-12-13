@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   converter:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
 
   pages:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save playwright@1.56.1
-      - run: npx playwright install chromium --only-shell
+      - run: google-chrome --version
       - name: Wait for published UI
         run: |
           for i in {1..24}; do
@@ -42,3 +42,21 @@ jobs:
           done
           exit 1
       - run: node tests/browser.cjs
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install and check the Windows dependencies
+        shell: cmd
+        run: |
+          python -m venv .venv
+          call .venv\Scripts\activate.bat
+          python -m pip install -r requirements.txt || exit /b 1
+          python -m yt_dlp --version || exit /b 1
+          node --version || exit /b 1
+          python -c "import static_ffmpeg,run_local,unittest; static_ffmpeg.add_paths(); suite = unittest.defaultTestLoader.discover('tests'); result = unittest.TextTestRunner(verbosity=2).run(suite); assert result.wasSuccessful() and len(result.skipped) == 1"
