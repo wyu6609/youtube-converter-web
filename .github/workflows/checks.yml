@@ -60,3 +60,28 @@ jobs:
           python -m yt_dlp --version || exit /b 1
           node --version || exit /b 1
           python -c "import static_ffmpeg,run_local,unittest; static_ffmpeg.add_paths(); suite = unittest.defaultTestLoader.discover('tests'); result = unittest.TextTestRunner(verbosity=2).run(suite); assert result.wasSuccessful() and len(result.skipped) == 1"
+
+  integration:
+    name: Check provider reachability and the YouTube test clip
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check provider home pages without submitting media
+        run: |
+          for provider in https://cobalt.wbreiler.com/ https://samplecut.app/; do
+            curl --max-time 20 -LsS -o /dev/null -w "$provider HTTP %{http_code}\\n" "$provider"
+          done
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -m pip install 'yt-dlp[default]'
+      - name: Convert the public youtube-dl test video
+        env:
+          CUTWAVE_SMOKE_URL: https://www.youtube.com/watch?v=BaW_jenozKc
+        run: python -m unittest discover -s tests -v -k LiveTests
