@@ -45,6 +45,6 @@ node --test tests/links.test.js
 python -m unittest discover -s tests -v
 ```
 
-The codec test requires FFmpeg and FFprobe on PATH. The optional live test requires a permitted YouTube link in `CUTWAVE_SMOKE_URL`. The default tests use generated media and do not submit videos to external providers.
+The codec test requires FFmpeg and FFprobe on PATH. To check direct browser downloads with a generated clip, install Google Chrome and Playwright for Node, then run `python -m tests.browser_local`. This substitutes the video source only, preserving the real transcoding, transfer, browser save and codec checks. The optional live test requires a permitted YouTube link in `CUTWAVE_SMOKE_URL`. The default tests use generated media and do not submit videos to external providers.
 
 For a live check, run the **Check Cutwave** workflow manually or include `[live]` in the commit message. This checks the provider home pages and separately asks the local converter to fetch the ten-second youtube-dl test video. It removes the resulting files. Hosted runners can encounter a YouTube sign-in requirement even when local downloads work.

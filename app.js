@@ -107,7 +107,8 @@ async function directDownload(job) {
     link.click();
   } catch (error) {
     statusText(error.name === "AbortError" ? "Conversion timed out. Try a shorter video."
-      : "Could not reach the local app. Start it and use the window it opens, or select Web service.", true);
+      : (localPage ? "Connection lost. Restart the local app, then try again."
+        : "Could not reach the local app. Start it and use the window it opens, or select Web service."), true);
   } finally {
     clearTimeout(timeout);
     setBusy(false);

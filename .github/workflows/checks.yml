@@ -23,6 +23,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: ffmpeg -version && ffprobe -version
       - run: python -m unittest discover -s tests -v
+      - run: npm install --no-save playwright@1.56.1
+      - name: Download and inspect MP4 and MP3 in Chrome with a synthetic source
+        run: python -m tests.browser_local
 
   pages:
     runs-on: ubuntu-24.04
