@@ -75,6 +75,8 @@ def run(command, *, cwd, timeout, message):
     if result.returncode:
         if "sign in to confirm" in result.stderr.casefold():
             raise ConversionError("YouTube requested sign-in from this network. Try again from your local connection.")
+        if "this video is unavailable" in result.stderr.casefold():
+            raise ConversionError("YouTube says this video is unavailable. Check that the link works without signing in.")
         print(result.stderr.strip()[-2400:], file=sys.stderr)
         raise ConversionError(message)
 

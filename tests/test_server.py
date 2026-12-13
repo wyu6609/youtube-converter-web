@@ -49,6 +49,13 @@ class CommandTests(unittest.TestCase):
                 app.run(["yt-dlp"], cwd=Path("."), timeout=10, message="Download failed.")
 
 
+    def test_unavailable_video(self):
+        result = subprocess.CompletedProcess([], 1, stderr="ERROR: This video is unavailable")
+        with patch("server.subprocess.run", return_value=result):
+            with self.assertRaisesRegex(app.ConversionError, "video is unavailable"):
+                app.run(["yt-dlp"], cwd=Path("."), timeout=10, message="Download failed.")
+
+
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
