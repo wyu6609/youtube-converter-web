@@ -1,0 +1,3 @@
+yt-dlp[default]
+static-ffmpeg
+nodejs-wheel>=22,<25

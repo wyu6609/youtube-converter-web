@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b100e">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Paste a YouTube video or Short and choose MP4 video or MP3 audio. Use a web provider or convert directly with the local app.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:8723; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Cutwave | YouTube converter</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./link.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./mark.svg" width="35" height="35" alt="">Cutwave</div>
+    <button id="help" class="plain" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.4 2c-1 .9-1.9.9-1.9 2.4M12 16.6h.01"/></svg>
+      How it works
+    </button>
+  </header>
+  <main>
+    <div class="art" aria-hidden="true"><canvas></canvas></div>
+    <section aria-labelledby="title">
+      <h1 id="title">YouTube converter<span>.</span></h1>
+      <p class="sub">Save the video or just the audio.</p>
+      <form id="converter" class="converter" novalidate>
+        <div class="topline">
+          <label for="url">YouTube link</label>
+          <span id="valid" hidden>Link recognized</span>
+        </div>
+        <div class="entry">
+          <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>
+          <input id="url" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false"
+            maxlength="2048" placeholder="Paste a YouTube URL" aria-describedby="status" required>
+          <button id="paste" type="button">Paste</button>
+        </div>
+        <fieldset>
+          <legend>Output format</legend>
+          <div class="options">
+            <label class="format">
+              <input type="radio" name="format" value="mp4" checked>
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path class="fill" d="m10 9 5 3-5 3z"/></svg>
+              <span>MP4<small>Video + audio</small></span>
+            </label>
+            <label class="format">
+              <input type="radio" name="format" value="mp3">
+              <svg viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/></svg>
+              <span>MP3<small>Audio only</small></span>
+            </label>
+          </div>
+        </fieldset>
+        <div id="method">
+          <label for="engine">Process with</label>
+          <select id="engine">
+            <option value="web">Web service</option>
+            <option value="local">This computer</option>
+          </select>
+        </div>
+        <button type="submit" id="submit" disabled>
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <span>Get MP4</span>
+        </button>
+        <noscript>Enable JavaScript to use the converter.</noscript>
+        <p id="disclosure"></p>
+        <p id="status" role="status" aria-live="polite" hidden></p>
+        <a id="download" hidden>Download again</a>
+        <button id="setup" class="plain" type="button" hidden>Set up local downloads</button>
+      </form>
+      <p class="note">Only convert videos you own or have permission to save.</p>
+    </section>
+  </main>
+  <footer><span>Cutwave</span><a href="https://github.com/wyu6609/youtube-converter-web" rel="noopener noreferrer" target="_blank">Source on GitHub</a></footer>
+  <dialog aria-labelledby="guide">
+    <form method="dialog"><button class="plain" aria-label="Close help">×</button></form>
+    <h2 id="guide">How it works</h2>
+    <h3>Web service</h3>
+    <p>Paste a link to a single video or Short. When you continue, only the video link, without playlists or tracking parameters, goes to the provider in a new tab.</p>
+    <p>For <b>MP4</b>, Cobalt opens in Auto mode by default. If you’ve changed its settings, select Auto and H.264 for MP4. For <b>MP3</b>, choose the full track and MP3 in Samplecut. Availability, quality and limits depend on the service.</p>
+    <h3>Direct downloads on this computer</h3>
+    <p>The local app uses yt-dlp and FFmpeg. It sends no links to Cobalt or Samplecut. Videos can be up to 30 minutes and output files up to 150 MB.</p>
+    <ol>
+      <li><a href="https://github.com/wyu6609/youtube-converter-web/archive/refs/heads/main.zip">Download the app ZIP</a> and extract it.</li>
+      <li>On Windows with Python 3.11 or later, double-click <b>Start Windows.cmd</b>. On Mac or Linux, follow the <a target="_blank" rel="noopener noreferrer" href="https://github.com/wyu6609/youtube-converter-web#local-app">setup guide</a>.</li>
+      <li>Use the local page that opens, or choose <b>This computer</b> here. Keep the terminal open until your download finishes.</li>
+    </ol>
+  </dialog>
+</body>
+</html>
